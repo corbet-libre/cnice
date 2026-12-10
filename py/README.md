@@ -54,7 +54,7 @@ const { greet, farewell } = require('@corbet-labs/cnice');
 </script>
 ```
 
-See the [installation guide](https://github.com/corbet-foss/cnice/blob/main/docs/installation.md)
+See the [installation guide](https://git.corbet.ch/corbet-libre/cnice/src/branch/main/docs/installation.md)
 for CLI commands and other distribution options.
 JSR installation is documented there too.
 
@@ -113,15 +113,15 @@ python -m cnice --help
 
 | Function | Purpose |
 | --- | --- |
-| `greet.salutation` / `greet.salutation` / `greet.salutation` | Complete salutation for any covered locale |
+| `greet.salutation` | Complete salutation for any covered locale |
 | `greet.salutationHonorific`, `greet.salutationTitles`, `greet.salutationSurname` | Parse explicitly supplied recipient details (locale-keyed) |
 | `greet.isSupported` / `greet.is_supported` / `greet.is-supported` | Whether a locale has a salutation row |
 | `greet.recipientSalutationWarning`, `greet.honorificWarning` | Report incomplete input |
 | `farewell.closing(locale, override?)` | Resolve a valediction; even an empty override wins |
 | `farewell.availableLocales()` / `farewell.available_locales()` / `farewell.available-locales()` | List the canonical locale codes |
 
-Covered salutation locales: `de`, `de-ch`, `de-at`, `de-li`, `fr`, `it`,
-`rm`, `en`, `en-gb`, `en-us`. Comma behavior, title precedence and formal
+Covered salutation locales: `de`, `de-ch`, `de-at`, `de-li`, `fr`, `fr-ch`,
+`it`, `it-ch`, `rm`, `en`, `en-gb`, `en-us`. Comma behavior, title precedence and formal
 fallbacks are row data, identical on every port. A recognized Professor
 title takes precedence over Dr. Missing honorifics or surnames produce the
 formal fallback. The library does not infer a person’s gender from their
@@ -133,38 +133,40 @@ wins.
 
 | Library | Responsibility |
 | --- | --- |
-| [cletter](https://github.com/corbet-foss/cletter) | Compose the correspondence helpers |
-| [cnice](https://github.com/corbet-foss/cnice) | Formulaic salutations and valedictions (this repo: `cnice.greet` + `cnice.farewell`) |
-| [cdate](https://github.com/corbet-foss/cdate) | Calendar-date formatting |
-| [cink](https://github.com/corbet-foss/cink) | Handwritten signature images |
-| [cgrade](https://github.com/corbet-foss/cgrade) | Planned correspondence helper |
-| [cnumber](https://github.com/corbet-foss/cnumber) | Number formatting with Swiss amtlich mode |
-| [cbcp](https://github.com/corbet-foss/cbcp) | Planned correspondence helper |
+| [cletter](https://git.corbet.ch/corbet-libre/cletter) | Compose the correspondence helpers |
+| [cnice](https://git.corbet.ch/corbet-libre/cnice) | Formulaic salutations and valedictions for every covered locale (`cnice.greet` + `cnice.farewell`) |
+| [cgreet](https://git.corbet.ch/corbet-libre/cgreet) | German salutations and titles. Superseded by cnice; new development continues as `cnice.greet` |
+| [cfarewell](https://git.corbet.ch/corbet-libre/cfarewell) | Locale-specific closings. Superseded by cnice; new development continues as `cnice.farewell` |
+| [cdate](https://git.corbet.ch/corbet-libre/cdate) | Calendar-date formatting |
+| [cink](https://git.corbet.ch/corbet-libre/cink) | Handwritten signature images |
+| [cgrade](https://git.corbet.ch/corbet-libre/cgrade) | School grades and the Bavarian formula |
+| [cnumber](https://git.corbet.ch/corbet-libre/cnumber) | Number and money formatting |
+| [cbcp](https://git.corbet.ch/corbet-libre/cbcp) | BCP 47 locale IDs and vendor code mapping |
 
 ## Development
 
-Behavior is defined by [the locale tables](https://github.com/corbet-foss/cnice/tree/main/tables)
-and [shared conformance vectors](https://github.com/corbet-foss/cnice/tree/main/tests/vectors).
+Behavior is defined by [the locale tables](https://git.corbet.ch/corbet-libre/cnice/src/branch/main/tables)
+and [shared conformance vectors](https://git.corbet.ch/corbet-libre/cnice/src/branch/main/tests/vectors).
 Rust, JavaScript, Python, and Typst run the same 189 vectors. Selected CI checks exercise
 installed JavaScript tarballs, Python wheels and command-line entrypoints, and
 Typst packages. Release validation records the actual runtime and platform;
 Linux results do not establish native Windows or macOS coverage.
 All crates forbid unsafe code in their own source.
 
-See [the release guide](https://github.com/corbet-foss/cnice/blob/main/docs/releasing.md)
+See [the release guide](https://git.corbet.ch/corbet-libre/cnice/src/branch/main/docs/releasing.md)
 for generation, verification, and publication commands.
 
 ## License
 
 Copyright 2026 Julian Y. Richard Corbet. The 0.1.3 release line is licensed
-under [LGPL-3.0-only](https://github.com/corbet-foss/cnice/blob/main/LICENSES/LGPL-3.0-only.txt)
-[WITH LGPL-3.0-linking-exception](https://github.com/corbet-foss/cnice/blob/main/LICENSES/LGPL-3.0-linking-exception.txt),
-with the incorporated [GPL version 3](https://github.com/corbet-foss/cnice/blob/main/LICENSES/GPL-3.0-only.txt).
+under [LGPL-3.0-only](https://git.corbet.ch/corbet-libre/cnice/src/branch/main/LICENSES/LGPL-3.0-only.txt)
+[WITH LGPL-3.0-linking-exception](https://git.corbet.ch/corbet-libre/cnice/src/branch/main/LICENSES/LGPL-3.0-linking-exception.txt),
+with the incorporated [GPL version 3](https://git.corbet.ch/corbet-libre/cnice/src/branch/main/LICENSES/GPL-3.0-only.txt).
 Combined works may link statically or dynamically without relinking duties;
 library modifications stay LGPL. Applications can use a different license
 subject to the LGPL's conditions.
 The `cgreet` and `cfarewell` repositories keep their own release grants
 untouched; this facade does not relicense them.
 
-See the [licensing notes](https://github.com/corbet-foss/cnice/blob/main/LICENSE.md) for distribution conditions and retained notices.
+See the [licensing notes](https://git.corbet.ch/corbet-libre/cnice/src/branch/main/LICENSE.md) for distribution conditions and retained notices.
 Contributions are accepted under the [Contributor License Agreement](CLA.md).
