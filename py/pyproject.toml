@@ -15,9 +15,9 @@ classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS In
 
 
 [project.urls]
-Homepage = "https://github.com/corbet-foss/cnice#readme"
-Repository = "https://github.com/corbet-foss/cnice"
-Issues = "https://github.com/corbet-foss/cnice/issues"
+Homepage = "https://git.corbet.ch/corbet-libre/cnice"
+Repository = "https://git.corbet.ch/corbet-libre/cnice"
+Issues = "https://git.corbet.ch/corbet-libre/cnice/issues"
 
 [project.scripts]
 cnice = "cnice.__main__:main"
